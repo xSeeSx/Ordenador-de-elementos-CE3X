@@ -1,40 +1,72 @@
 # <img src="assets/icono.svg" width="48" height="48" alt=""> Ordenador de elementos CE3X
 
-Herramienta para reordenar cerramientos, huecos y puentes térmicos en archivos CE3X, conservando sus datos y asociaciones. Incluye la avanzada tecnología de "subir y bajar elementos", a la espera de que Efinovatic la descubra y la Junta la homologue.
+**Programa gratuito para ordenar elementos en CE3X 2.3 y 3.2**, sin tener que volver a introducir los datos del certificado energético. Permite cambiar el orden de cerramientos, fachadas, cubiertas, ventanas, huecos y puentes térmicos de la envolvente térmica de un archivo `.cex`.
 
-## Descargar y usar
+[**Descargar gratis el Ordenador de elementos CE3X para Windows**](https://github.com/xSeeSx/Ordenador-de-elementos-CE3X/releases/latest) · [Historial de versiones](https://github.com/xSeeSx/Ordenador-de-elementos-CE3X/releases)
 
-[Versiones para Windows y notas de cambios](https://github.com/xSeeSx/Ordenador-de-elementos-CE3X/releases).
+## Cómo ordenar elementos en CE3X
 
-Descarga el ZIP de Windows desde Releases, extrae todo su contenido y abre `Ordenador_CE3X.exe`. Incluye Python, no necesitas instalarlo. Windows 10/11 de 64 bits.
+Si has introducido los cerramientos de un edificio en un orden incorrecto o quieres reorganizar la lista de elementos de la envolvente de un certificado de eficiencia energética, puedes utilizar esta herramienta externa para moverlos sin borrarlos ni crearlos de nuevo.
 
-1. Abre un `.cex` residencial de CE3X 2.3 o 3.2.
-2. Selecciona un cerramiento, un hueco o un puente térmico. Usa Subir, Bajar, Al inicio, Al final o arrástralo antes o después de otro elemento compatible.
-3. Pulsa Guardar copia. Se propone `nombre_ORDENADO.cex` en la carpeta de origen.
+1. Descarga el ZIP de Windows desde el enlace anterior y extrae todo su contenido.
+2. Abre `Ordenador_CE3X.exe` y selecciona o arrastra tu certificado residencial `.cex` de CE3X 2.3 o 3.2.
+3. Arrastra los elementos a su nueva posición o utiliza **Subir**, **Bajar**, **Al inicio** y **Al final**.
+4. Pulsa **Guardar copia**. Se propone el nombre `nombre_ORDENADO.cex` en la carpeta del archivo original.
+5. Abre la copia en la misma versión de CE3X y comprueba el resultado.
 
-Al mover un cerramiento, sus huecos y puentes lo acompañan. Dentro de cada cerramiento puedes ordenar los huecos y los puentes por separado. No permite cambiarlos de cerramiento.
+Compatible con Windows 10 y 11 de 64 bits. Es portátil e incluye Python: no necesitas instalarlo ni instalar complementos de CE3X.
 
-Deshacer `Ctrl+Z`, rehacer `Ctrl+Y`, abrir `Ctrl+O`, guardar copia `Ctrl+S`. También puedes abrir un archivo arrastrándolo a la ventana. Ventana redimensionable con el mismo estilo técnico compacto del [conversor CE3X](https://github.com/xSeeSx/Conversor-CE3X-3.2-a-CE3X-2.3).
+![Interfaz del ordenador de elementos CE3X para mover cerramientos, huecos y puentes térmicos mediante arrastre](https://github.com/xSeeSx/Ordenador-de-elementos-CE3X/releases/download/v0.3.1/vista_previa.png)
 
-## Interfaz de ordenación
+## Qué elementos de CE3X se pueden reordenar
 
-La lista muestra filas compactas con agarres, jerarquía visual y grupos plegables. Al arrastrar, las filas vecinas se deslizan dejando un espacio de inserción. Los cerramientos arrastran todo su grupo, incluidos los elementos ocultos al plegarlo. Puedes soltar antes o después, cancelar con Esc y desplazarte automáticamente cerca de los bordes. Los destinos incompatibles se bloquean; el archivo no cambia hasta que guardas la copia.
+| Elementos de la envolvente térmica | Funcionamiento |
+| --- | --- |
+| Cerramientos, fachadas, cubiertas, suelos y particiones | Cambia el orden de los cerramientos junto con sus elementos asociados. |
+| Ventanas y huecos | Reordena los huecos dentro de su propio cerramiento. |
+| Puentes térmicos | Cambia el orden de los puentes térmicos dentro de su cerramiento. |
 
-Los botones siguen disponibles sin arrastrar. Ctrl + flechas arriba/abajo mueve la selección; las flechas izquierda/derecha permiten plegar o desplegar grupos. La animación de 167 ms respeta la configuración de animaciones de Windows.
+Al mover una fachada, sus huecos y puentes térmicos la acompañan. No se permite cambiar un hueco o puente térmico de cerramiento asociado.
 
-## Actualizaciones
+La interfaz muestra filas compactas, grupos plegables y animación de deslizamiento con un indicador de inserción. Puedes soltar antes o después de otro elemento compatible, desplazarte automáticamente cerca de los bordes y cancelar con Esc. La animación de 167 ms respeta la configuración de Windows.
 
-La aplicación consulta GitHub al abrirse. También puedes pulsar **Buscar actualizaciones**. Si hay una versión posterior con paquete de Windows publicado, aparece un botón de descarga. La consulta no bloquea la ordenación ni envía certificados, rutas ni datos del usuario. Descarga el ZIP nuevo y extráelo en otra carpeta. Sin conexión, el ordenador sigue funcionando.
+**Atajos:** deshacer `Ctrl+Z`, rehacer `Ctrl+Y`, abrir `Ctrl+O`, guardar copia `Ctrl+S`, mover `Ctrl+↑` / `Ctrl+↓`. Las flechas izquierda y derecha permiten plegar y desplegar grupos.
 
-Los errores explican qué acción falló y, cuando se conoce, qué elemento está afectado. Si no se reconoce una estructura o falla la comprobación de seguridad, no se guarda la copia.
+## Preguntas frecuentes sobre ordenar elementos en CE3X
 
-## Qué conserva
+### ¿Cómo cambiar el orden de las fachadas en CE3X?
 
-Mantiene la versión del archivo, todas las propiedades de los elementos y sus asociaciones. Solo cambia el orden de las listas de la envolvente. Los otros 14 bloques del CEX se conservan byte a byte, incluidas instalaciones, mejoras, sombras e informes. El original no se sobrescribe. No recalcula el certificado ni genera logs automáticamente.
+Abre el archivo CEX en el ordenador de elementos, selecciona la fachada y arrástrala hasta la posición deseada. El programa mantiene sus ventanas, huecos y puentes térmicos asociados.
 
-**Versión 0.3.1, todavía experimental.** Se han ensayado la lectura, reordenación y conservación estructural con muestras sintéticas y ejemplos oficiales residenciales de ambas versiones. Queda pendiente comprobar visualmente los resultados dentro de CE3X y su informe. El programa rechaza estructuras desconocidas y nombres de cerramientos duplicados, porque harían ambiguas las asociaciones.
+### ¿Se pueden subir y bajar ventanas o puentes térmicos?
 
-Si encuentras un fallo, [abre una incidencia](https://github.com/xSeeSx/Ordenador-de-elementos-CE3X/issues). Describe la versión de CE3X, el movimiento realizado y el resultado. Evita adjuntar proyectos con datos personales sin revisarlos.
+Sí, puedes moverlos con los botones o mediante arrastre, siempre dentro del cerramiento al que pertenecen. No hace falta volver a introducir sus propiedades.
+
+### ¿Funciona con CE3X 2.3 y CE3X 3.2?
+
+Sí, con archivos residenciales compatibles de ambas versiones. No convierte entre versiones ni admite por ahora certificados de pequeño o gran terciario.
+
+### ¿Cambiar el orden modifica los datos del certificado energético?
+
+La herramienta está diseñada para modificar únicamente el orden de las tres listas de la envolvente, conservando las propiedades, los tipos de datos, las asociaciones y la versión del archivo. Los otros 14 bloques del CEX se conservan byte a byte, incluidas instalaciones, medidas de mejora, sombras e informes. No recalcula el certificado ni modifica el original.
+
+La validación estructural está automatizada, pero sigue pendiente comprobar visualmente los resultados dentro de CE3X y sus informes. Comprueba siempre la copia antes de utilizarla.
+
+### ¿Es un complemento oficial de CE3X?
+
+No. Es un programa independiente y gratuito, pensado para facilitar el trabajo con certificados de eficiencia energética. Incluye la avanzada tecnología de "subir y bajar elementos", a la espera de que Efinovatic la descubra y la Junta la homologue.
+
+### ¿Se puede ordenar un archivo CEX sin conexión a Internet?
+
+Sí. Los certificados se procesan localmente. Solo la comprobación de actualizaciones consulta GitHub, sin enviar certificados, rutas ni datos de los proyectos.
+
+## Actualizaciones y compatibilidad
+
+Al abrirse, el programa busca nuevas versiones sin bloquear la ordenación. También puedes pulsar **Buscar actualizaciones**. Si hay una versión posterior con paquete de Windows publicado, aparece un botón de descarga. Extrae el ZIP nuevo en otra carpeta.
+
+**Herramienta experimental.** Se han ensayado la lectura, reordenación y conservación estructural con muestras sintéticas y ejemplos oficiales residenciales de CE3X 2.3 y 3.2. El programa rechaza estructuras desconocidas y nombres de cerramientos duplicados, porque harían ambiguas las asociaciones. Si no se supera la comprobación de seguridad, no se guarda la copia.
+
+Si encuentras un fallo, [abre una incidencia](https://github.com/xSeeSx/Ordenador-de-elementos-CE3X/issues) indicando la versión de CE3X, el movimiento realizado y el resultado. Revisa los archivos antes de compartirlos si contienen datos personales.
 
 ## Más programas que te pueden interesar
 
